@@ -1,0 +1,25 @@
+# Launcher (MTC-MMX-065): opens the private source with a read-only key and runs its steps. Nothing else.
+name: Mockup Picture
+on:
+  workflow_dispatch:
+    inputs:
+      mock_domain:
+        description: Mockup subdomain (on MOCK_BASE_DOMAIN), or a full hostname
+        required: true
+        type: string
+jobs:
+  picture:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      VARS_JSON: ${{ toJSON(vars) }}
+      SECRETS_JSON: ${{ toJSON(secrets) }}
+    steps:
+      - name: Open the private source
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.SOURCE_REPO }}
+          ssh-key: ${{ secrets.SOURCE_READ_KEY }}
+      - name: Run it
+        uses: ./.github/actions/mockup-image
