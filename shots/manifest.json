@@ -1,0 +1,14 @@
+{
+  "desktop": {
+    "width": 1440,
+    "scale": 1.5,
+    "height": 5486,
+    "tiles": 6
+  },
+  "mobile": {
+    "width": 390,
+    "scale": 2,
+    "height": 6730,
+    "tiles": 4
+  }
+}
